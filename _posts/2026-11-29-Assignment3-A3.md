@@ -216,8 +216,6 @@ The 15 table headings provided with this prompt are shown in Table 1.
 
 > Headers:
 >
-> first_name,last_name,spouse_name,marital_status,occupation,employer,workplace_branch,residence_type,street_number,street_name,apartment_number,full_address,source_page,latitude,longitude
->
 > First Name
 >
 > Last Name
