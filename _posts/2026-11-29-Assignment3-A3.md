@@ -17,13 +17,9 @@ What happens when you ask two LLMs to read a city directory from 1943? In this p
 
 We chose the [Ypsilanti City Directory of 1943](https://archive.org/details/ypsilanti_city_directory_1943/mode/2up) as our data source. Ypsilanti is a city and college town located along the Huron River in Washtenaw County, Michigan, United States. We accessed the directory through the Internet Archive website, where it is part of the Ypsilanti Historical Society collection.
 
-We chose this directory because, compared to other available sources, it had clearer fonts and more readable scanned pages, which we expected to improve OCR quality and LLM data extraction accuracy. Moreover, choosing an English-language source eliminated an additional layer of translation processing. We selected nine consecutive pages (222–230) without targeting any specific content, providing 387 individual entries and exceeding the assignment's requirement of 300 data points. However, due to the alphabetical organization of the directory, the selected pages may not be representative of the entire city.
+We chose this directory because, compared to other available sources, it had clearer fonts and more readable scanned pages, which we expected to improve OCR quality and LLM data extraction accuracy. Moreover, choosing an English-language source eliminated an additional layer of translation processing. We selected nine consecutive pages (222–230) without targeting any specific content, providing 387 individual entries. However, due to the alphabetical organization of the directory, the selected pages may not be representative of the entire city.
 
 The directory provides a wide range of information about its residents, including names, marital status, occupations, employers, and residential addresses. What surprised us was the level of detail available in a printed directory from 1943, particularly information about spouses and specific workplace branches. We selected 15 features for each entry, represented by the column headings in the table below. These features allow us to explore the relationship between people's economic activities and living arrangements and visualize their spatial patterns on a map.
-
-One of the most interesting patterns we noticed in the directory pages was the 115 people employed by Ford Motor Company. They made up nearly half (45%) of the 256 people with a listed employer in Claude's dataset. [Novak (2023)](https://commons.emich.edu/context/books/article/1011/filename/1/type/additional/viewcontent/A_Century_of_Cars.pdf) outlines the history of Ford Motor Company in Ypsilanti, which was one of many Michigan towns where Ford had its small factories. Our directory comes from 1943, at the height of WWII, when the work at Ford was also at its peak and they built multiple generators and starters for airplanes and warmaking machines. Most of the Ford workers in our pages (92 of 115) worked at the Willow Run bomber plant, while 9 worked at Ford's Ypsilanti generator plant.
-
-For our data modeling approach, we organized the information into tabular data, where each row represents an individual and each column represents a specific attribute. We then used two LLMs, ChatGPT and Claude, to interpret the scanned pages, extract the relevant information, and populate the table. After creating the table, we further modeled the data by incorporating geographic coordinates and visualizing it on an interactive map.
 
 <div style="width:100%; overflow-x:auto; margin:20px 0;">
   <table style="width:100%; min-width:1100px; border-collapse:collapse; font-size:0.8em; text-align:center;">
@@ -72,6 +68,13 @@ For our data modeling approach, we organized the information into tabular data, 
   Table 1: The 15 predefined features used to model the data extracted from the 1943 Ypsilanti City Directory.
 </p>
 
+For our data modeling approach, we organized the information into tabular data, where each row represents an individual and each column represents a specific attribute. We then used two LLMs, ChatGPT and Claude, to interpret the scanned pages, extract the relevant information, and populate the table. After creating the table, we further modeled the data by incorporating geographic coordinates and visualizing it on an interactive map.
+
+One of the most interesting patterns we noticed in the directory pages was the 115 people employed by Ford Motor Company. They made up nearly half (45%) of the 256 people with a listed employer in Claude's dataset. [Novak (2023)](https://commons.emich.edu/context/books/article/1011/filename/1/type/additional/viewcontent/A_Century_of_Cars.pdf) outlines the history of Ford Motor Company in Ypsilanti, which was one of many Michigan towns where Ford had its small factories. Our directory comes from 1943, at the height of WWII, when the work at Ford was also at its peak and they built multiple generators and starters for airplanes and warmaking machines. Most of the Ford workers in our pages (92 of 115) worked at the Willow Run bomber plant, while 9 worked at Ford's Ypsilanti generator plant.
+
+
+
+
 
 ## 3. LLM-Assisted Data Extraction
 
@@ -87,12 +90,12 @@ While much of the data was directly communicated in the directory, some informat
 
 ## 5. Prompting
 
-Our team "engineered" one prompt to try on Claude and ChatGPT, and then analysed its differing results. Claude used one prompt and completed the entire task at hand, including the geocoding, while ChatGPT needed follow-up prompts. The prompt was simple and used colloquial language. We gave Claude/ChatGPT the assignment brief and screenshots of pages 222-230 of the 1943 Ypsilanti City Directory. We asked the LLMs to read each entry carefully and turn every resident into a row in a table with the aforementioned headers of tabular data. We encouraged the AI to focus on accuracy over speed and to leave out details that a person did not have. We also asked it to find the latitude and longitude of each address so the data could be mapped. Claude did this itself using the US Census geocoder and OpenStreetMap, while ChatGPT could not, so we had to use the EZ Geocode extension. The follow-up prompts for ChatGPT were mainly focused on overcoming its geocoding limitations and merging the externally generated coordinates with the original dataset.
+Our team "engineered" one prompt to try on Claude and ChatGPT, and then analysed its differing results. Claude used one prompt and completed the entire task at hand, including the geocoding, while ChatGPT needed follow-up prompts. The prompt was simple and used colloquial language. We gave Claude/ChatGPT the assignment brief/description and screenshots of pages 222-230 of the 1943 Ypsilanti City Directory. We asked the LLMs to read each entry carefully and turn every resident into a row in a table with the aforementioned headers of tabular data. We encouraged the AI to focus on accuracy over speed and to leave out details that a person did not have. We also asked it to find the latitude and longitude of each address so the data could be mapped. Claude did this itself using the US Census geocoder and OpenStreetMap, while ChatGPT could not, so we had to use the EZ Geocode extension. The follow-up prompts for ChatGPT were mainly focused on overcoming its geocoding limitations and merging the externally generated coordinates with the original dataset.
 
 
 ## 6. Automation Quality, Cleaning, Geocoding and Posit Cloud
 
-Overall, automation was efficient in extracting and organizing the data, reducing manual work. However, data cleaning was necessary to maintain consistent naming, ensure one value per cell, leave missing information blank, and handle fractional street numbers like 18½, reflecting the principles discussed in *Data Organization in Spreadsheets*.
+Overall, automation was efficient in extracting and organizing the data, reducing manual work. However, data cleaning was necessary to maintain consistent naming, ensure one value per cell, leave missing information blank, and handle fractional street numbers like 18½, reflecting the principles discussed in Data Organization in Spreadsheets.
 
 Geocoding presented additional challenges due to historical street names, changes in street numbering, and missing N/S directions. Given that the directory dates back to 1943, geocoding accuracy may have been affected by locations being renamed, demolished, or combined into a single property over time.
 
@@ -162,8 +165,7 @@ The main difference between the two spatial visualizations is the number of mapp
 
 ## 9. Conclusion: Scale and an Ideal Source
 
-We learned that LLMs can be efficient but not neutral in this territory of GeoAI spatial analysis. In the past, it would have taken researchers days to go over the nine pages from the directory and turn them into mappable points. However, both models still needed a human element to assess their output, and Claude imported assumptions about race that were never in the source. In future work, these types of directories can be geocoded as a whole with LLMs, and with these maps, a visual historical record of activities in these cities can be recreated. For future work, it would be interesting to use historical city directories from different years to visualize how employment patterns, residential distribution, and urban development have changed over time.
-
+We learned that LLMs can be efficient but not neutral in this territory of GeoAI spatial analysis. In the past, it would have taken researchers days to go over the nine pages from the directory and turn them into mappable points. However, both models still needed a human element, not only to assess their output but also to provide context through prompting. Providing geographical and historical context may have contributed to both models placing their points within the intended region of Ypsilanti. This highlights how human input can improve the interpretation of spatial data rather than relying entirely on automation. Nevertheless, Claude imported assumptions about race that were never in the source. In future work, these types of directories can be geocoded as a whole with LLMs, and with these maps, a visual historical record of activities in these cities can be recreated. It would also be interesting to use historical city directories from different years to visualize how employment patterns, residential distribution, and urban development have changed over time.
 
 ## Downloadable Datasets
 
